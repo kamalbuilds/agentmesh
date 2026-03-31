@@ -3,6 +3,8 @@ import {
   createWalletClient,
   http,
   custom,
+  keccak256,
+  toHex,
   type Address,
   type Hash,
   type PublicClient,
@@ -212,22 +214,9 @@ export async function totalAgents(publicClient: PublicClient): Promise<bigint> {
 // ─── Utility ─────────────────────────────────────────────────────────────────
 
 export function hashData(data: string): Hash {
-  const encoder = new TextEncoder();
-  const bytes = encoder.encode(data);
-  let hash = "0x";
-  for (let i = 0; i < 32; i++) {
-    hash += (bytes[i % bytes.length] ^ (i * 7)).toString(16).padStart(2, "0");
-  }
-  return hash as Hash;
+  return keccak256(toHex(data));
 }
 
 export function encodeMetadata(obj: Record<string, unknown>): `0x${string}` {
-  const json = JSON.stringify(obj);
-  const encoder = new TextEncoder();
-  const bytes = encoder.encode(json);
-  let hex = "0x";
-  for (const b of bytes) {
-    hex += b.toString(16).padStart(2, "0");
-  }
-  return hex as `0x${string}`;
+  return toHex(JSON.stringify(obj));
 }
