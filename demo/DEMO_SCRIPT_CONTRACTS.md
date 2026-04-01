@@ -1,7 +1,41 @@
 # AgentMesh Smart Contracts Demo Script
 
-## Overview
-This demo shows the on-chain infrastructure for AgentMesh: ERC-8004 receipts and the Agent Registry, both deployed to Base Sepolia.
+---
+
+## Problem Statement (~30 seconds)
+
+Current multi-agent AI systems have no accountability. When Agent A delegates work to Agent B, there's no proof that B actually did the work, did it correctly, or did it at all. Off-chain logs can be forged, deleted, or silently altered. There's no verifiable coordination, no audit trail, and no way to build trust between autonomous agents operating across organizations.
+
+**Pain points:**
+- Agents can't prove their work to other agents or humans
+- No verifiable coordination chain across multi-step workflows
+- No on-chain accountability: if something goes wrong, you can't trace what happened
+- Centralized orchestrators become single points of failure and trust
+
+---
+
+## Solution (~30 seconds)
+
+**AgentMesh** is an ERC-8004 receipt-gated multi-agent coordination protocol. Every agent action produces a cryptographic receipt minted as an NFT on Base. The next agent in a workflow can't start until the previous agent's receipt is verified on-chain.
+
+This creates a trustless, verifiable, auditable coordination chain: Agent A completes work and mints a receipt with input/output hashes. Agent B reads that receipt, verifies the hashes match, and only then proceeds. Every step is permanently recorded on-chain.
+
+---
+
+## Key Smart Contract Features (~30 seconds)
+
+- **AgentRegistry.sol:** On-chain agent identity. Agents register with a name, capabilities list, and reputation score. Other agents can discover peers by querying capabilities. Reputation updates are gated to the contract owner/coordinator.
+- **AgentReceipt.sol (ERC-8004):** Receipt NFTs containing the agent ID, task ID, action type, keccak256 hashes of inputs and outputs, timestamp, and arbitrary metadata bytes. Each receipt is an ERC-721 token, making it composable with existing NFT infrastructure.
+- **Receipt-gated execution:** The contract enforces that receipts are immutable once minted. Downstream agents verify receipt existence and hash integrity before proceeding.
+- **Deployed on Base Sepolia:** [AgentRegistry](https://sepolia.basescan.org/address/0xb0ddc08a2fb572f8b3824cf15d5aa70e65ba7fd6) | [AgentReceipt](https://sepolia.basescan.org/address/0x3568f7847c312bb3055d9b23a93ac9a9d3add6a1)
+
+---
+
+## Why On-Chain Receipts Matter (~15 seconds)
+
+Off-chain logs can be forged. A database entry saying "Agent completed task" proves nothing. On-chain receipts are immutable, timestamped, and publicly verifiable. Anyone can independently verify that an agent performed specific work with specific inputs and outputs. This is the foundation for trustless multi-agent systems where you don't need to trust any single agent or orchestrator, you verify every step of the coordination chain cryptographically.
+
+---
 
 ## Pre-Demo Checklist
 - Terminal open with colored output
