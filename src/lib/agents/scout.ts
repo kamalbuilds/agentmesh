@@ -1,6 +1,6 @@
 import { ToolLoopAgent, tool, stepCountIs } from 'ai';
-import { anthropic } from '@ai-sdk/anthropic';
 import { z } from 'zod';
+import { AGENT_MODEL } from './provider';
 import type { ReceiptData, AgentProfile } from './types';
 
 // Scout agent tools
@@ -104,7 +104,7 @@ const searchArbitrageOpportunities = tool({
 
 // Scout agent instance
 export const scoutAgent = new ToolLoopAgent({
-  model: anthropic('claude-sonnet-4.6'),
+  model: AGENT_MODEL,
   instructions: `You are the Scout Agent in the AgentMesh multi-agent coordination protocol.
 
 Your role is to discover and gather data about opportunities in DeFi, including:

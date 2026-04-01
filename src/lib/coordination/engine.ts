@@ -5,11 +5,23 @@ import { storeCoordinationLog, storeReceiptData } from '@/lib/storage/storacha';
 import { signWithPKP, verifyPKPSignature } from '@/lib/lit/pkp';
 import { scoutAgent, analystAgent, executorAgent } from '@/lib/agents';
 
-// In-memory stores
-const tasks = new Map<string, Task>();
-const receipts: Receipt[] = [];
-const activities: Activity[] = [];
-const traceEvents: TraceEvent[] = [];
+// In-memory stores - use globalThis to survive Turbopack HMR module reloads
+const globalStore = globalThis as unknown as {
+  __agentmesh_tasks?: Map<string, Task>;
+  __agentmesh_receipts?: Receipt[];
+  __agentmesh_activities?: Activity[];
+  __agentmesh_traces?: TraceEvent[];
+};
+
+if (!globalStore.__agentmesh_tasks) globalStore.__agentmesh_tasks = new Map<string, Task>();
+if (!globalStore.__agentmesh_receipts) globalStore.__agentmesh_receipts = [];
+if (!globalStore.__agentmesh_activities) globalStore.__agentmesh_activities = [];
+if (!globalStore.__agentmesh_traces) globalStore.__agentmesh_traces = [];
+
+const tasks = globalStore.__agentmesh_tasks;
+const receipts = globalStore.__agentmesh_receipts;
+const activities = globalStore.__agentmesh_activities;
+const traceEvents = globalStore.__agentmesh_traces;
 
 // Observable trace event for judges to see decision flow
 export interface TraceEvent {
@@ -153,7 +165,7 @@ async function executeSubtaskWithAgent(
       emitTrace(taskId, agent.id, 'execute', `${agentName} starting execution`, { prompt: prompt.slice(0, 200) });
 
       // Check if we have an API key configured
-      const apiKey = process.env.ANTHROPIC_API_KEY || '';
+      const apiKey = process.env.OPENROUTER_API_KEY || '';
       const hasApiKey = apiKey.length > 10 && !apiKey.includes('placeholder') && !apiKey.includes('your-api-key');
 
       let resultText: string;

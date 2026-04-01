@@ -1,6 +1,6 @@
 import { ToolLoopAgent, tool, stepCountIs } from 'ai';
-import { anthropic } from '@ai-sdk/anthropic';
 import { z } from 'zod';
+import { AGENT_MODEL } from './provider';
 import type { ReceiptData, AgentProfile } from './types';
 
 const evaluateRisk = tool({
@@ -107,7 +107,7 @@ const compareOpportunities = tool({
 });
 
 export const analystAgent = new ToolLoopAgent({
-  model: anthropic('claude-sonnet-4.6'),
+  model: AGENT_MODEL,
   instructions: `You are the Analyst Agent in the AgentMesh multi-agent coordination protocol.
 
 Your role is to evaluate opportunities found by the Scout Agent:

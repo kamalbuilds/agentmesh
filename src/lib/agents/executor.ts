@@ -1,6 +1,6 @@
 import { ToolLoopAgent, tool, stepCountIs } from 'ai';
-import { anthropic } from '@ai-sdk/anthropic';
 import { z } from 'zod';
+import { AGENT_MODEL } from './provider';
 import type { ReceiptData, AgentProfile } from './types';
 
 const simulateTransaction = tool({
@@ -126,7 +126,7 @@ const buildExecutionPlan = tool({
 });
 
 export const executorAgent = new ToolLoopAgent({
-  model: anthropic('claude-sonnet-4.6'),
+  model: AGENT_MODEL,
   instructions: `You are the Executor Agent in the AgentMesh multi-agent coordination protocol.
 
 Your role is to execute DeFi strategies based on analysis from the Analyst Agent:
