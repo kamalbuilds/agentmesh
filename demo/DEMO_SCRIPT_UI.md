@@ -1,4 +1,45 @@
-# AgentMesh Dashboard Demo Script
+# AgentMesh Demo Video Script
+
+## 1. Problem Statement (30s)
+
+**What to say:**
+
+"Today, AI agents handle real money, make investment decisions, and coordinate complex workflows. But there's a fundamental problem: you can't verify what any agent actually did. Current multi-agent systems have no accountability chain, no proof of work, and no way to audit agent coordination after the fact. If an agent claims it analyzed risk before executing a trade, you just have to trust it. That's not good enough when real value is on the line."
+
+**Key pain points to hit:**
+- Agents can't cryptographically prove their work
+- No verifiable coordination between agents
+- No audit trail for multi-agent pipelines
+- Trust is assumed, never verified
+
+## 2. Solution (30s)
+
+**What to say:**
+
+"AgentMesh solves this with receipt-gated multi-agent coordination. Every agent action produces an ERC-8004 receipt, a cryptographic proof stored on-chain and on Filecoin. The next agent in the pipeline can't start until the previous agent's receipt is verified. Scout finds an opportunity, mints a receipt. Analyst can't evaluate until that receipt is confirmed. Executor can't trade until the analysis receipt clears. The result: verifiable, auditable, trustless agent coordination."
+
+## 3. Key Features (30s)
+
+**What to say:**
+
+"Let me walk you through what makes AgentMesh unique:"
+
+- **Receipt-gated handoffs**: Scout, Analyst, Executor form a verified pipeline where each step requires cryptographic proof from the previous
+- **ERC-8004 on-chain receipts**: Custom receipt standard deployed on Base Sepolia for permanent, verifiable records
+- **Lit Protocol PKP keys**: Each agent has a programmable key pair for signing receipts, no human key management needed
+- **Storacha/Filecoin storage**: Full receipt payloads stored on decentralized storage for permanent availability
+- **OpenRouter integration**: Model-agnostic AI supporting 100+ models, agents aren't locked to a single provider
+- **Real-time dashboard**: Live coordination monitoring with zero mock data
+
+## 4. Why We Built This (15s)
+
+**What to say:**
+
+"As AI agents start managing portfolios, executing trades, and making autonomous decisions, we need cryptographic proof of what each agent did, when, and why. AgentMesh makes multi-agent coordination verifiable and trustworthy. Let me show you how it works."
+
+**Transition:** "Let me show you the dashboard."
+
+---
 
 ## Setup Before Recording
 
